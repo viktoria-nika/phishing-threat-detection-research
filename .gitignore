@@ -218,3 +218,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Секрети та локальні налаштування
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Локальні моделі та кеш
+*.joblib
+models/
+.cache/
+huggingface/

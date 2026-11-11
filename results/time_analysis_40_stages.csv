@@ -1,0 +1,9 @@
+﻿stage,seconds
+Rule-based inference,0.929102
+AI model loading,3.116985
+AI embeddings,104.017606
+AI vector aggregation,0.02578
+AI Logistic Regression,0.021355
+AI other operations,0.003794
+AI inference total,104.068535
+AI loading plus inference,107.18552

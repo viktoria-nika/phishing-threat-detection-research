@@ -1,0 +1,7 @@
+﻿method,group,documents,TP,TN,FP,FN,accuracy,precision,recall,f1,inference_seconds_total
+Rule-based,all,40,12,11,8,9,0.575,0.6,0.5714,0.5854,0.9291
+Sentence Embeddings,all,40,13,16,3,8,0.725,0.8125,0.619,0.7027,104.0685
+Rule-based,uk,17,6,4,0,7,0.5882,1.0,0.4615,0.6316,
+Sentence Embeddings,uk,17,9,4,0,4,0.7647,1.0,0.6923,0.8182,
+Rule-based,en,23,6,7,8,2,0.5652,0.4286,0.75,0.5455,
+Sentence Embeddings,en,23,4,12,3,4,0.6957,0.5714,0.5,0.5333,

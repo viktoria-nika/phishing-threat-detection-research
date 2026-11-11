@@ -1,0 +1,31 @@
+{
+  "method": "rule_based",
+  "version": "token_safe_v2",
+  "threshold": 4,
+  "selection_metric": "F1_on_tune_only",
+  "tune_documents": 20,
+  "test_documents_not_evaluated": 40,
+  "threshold_metrics": {
+    "threshold": 4,
+    "TP": 9,
+    "TN": 5,
+    "FP": 4,
+    "FN": 2,
+    "precision": 0.6923,
+    "recall": 0.8182,
+    "f1": 0.75
+  },
+  "fragments_sha256": "c1856c98f68834a6be5463d30a1f2274c75c07cc548ad6033e80987b82eda310",
+  "labels_sha256": "bad79ba94c68368780b875882d1b2a059e810133197e01332161ce6c8f6ada81",
+  "patterns": {
+    "phishing": "\\b(?:phish(?:ing|ed|er|ers)?|spear[\\s-]?phish\\w*|vishing|smishing)\\b|фішинг\\w*|вішинг\\w*|смішинг\\w*",
+    "deception": "\\b(?:fake|fraudulent|spoof\\w*|impersonat\\w*|masquerad\\w*|pretend\\w*)\\b|підробл\\w*|фальшив\\w*|нібито|начебто|маскув\\w*|видаюч\\w*\\s+себе",
+    "delivery": "\\b(?:email\\w*|e-mail\\w*|attachment\\w*|link\\w*|message\\w*|document\\w*|website\\w*|captcha|telegram|whatsapp|signal|teams|sms|pdf|zip)\\b|лист\\w*|пошт\\w*|посилан\\w*|вкладен\\w*|документ\\w*|архів\\w*|повідомлен\\w*|месенджер\\w*|сайт\\w*",
+    "harm": "\\b(?:malicious|malware|payload|credential\\w*|password\\w*|steal\\w*|compromis\\w*|download\\w*|macro\\w*|infect\\w*|redirect\\w*)\\b|шкідлив\\w*|парол\\w*|обліков\\w*|викраден\\w*|завантажен\\w*|макрос\\w*|перенаправлен\\w*",
+    "actor": "\\b(?:threat actors?|attackers?|adversar\\w*|targeted|delivered|distributed|observed|sent)\\b|зловмисник\\w*|угрупован\\w*|зафіксован\\w*|надіслан\\w*|розповсюдж\\w*|атакуюч\\w*",
+    "campaign": "\\b(?:campaign\\w*|targeting|victims?)\\b|кампані\\w*|цільов\\w*|жертв\\w*",
+    "advice": "\\b(?:recommend\\w*|mitigation\\w*|guidance|best practices?|train users|do not click)\\b|рекоменд\\w*|порад\\w*|навчан\\w*|інструктаж\\w*",
+    "education": "phishing is a form|types of phishing|general security|what is phishing|фішинг\\s*[—-]?\\s*це|види фішингу",
+    "simulation": "\\b(?:simulat\\w*|red team(?:ing)?|authorized exercise|phishing assessment)\\b|імітаці\\w*\\s+фішинг\\w*|симуляці\\w*\\s+фішинг\\w*"
+  }
+}

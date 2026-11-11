@@ -1,0 +1,70 @@
+ФІНАЛЬНЕ ТЕСТУВАННЯ — 40 ДОКУМЕНТІВ
+=============================================
+Rule-based threshold: 4
+AI C: 100.0
+AI threshold: 0.5
+
+Rule-based inference, sec: 0.8830
+AI model loading, sec: 2.4385
+AI inference, sec: 109.0460
+
+Результати:
+
+Rule-based | all
+N: 40
+Precision: 0.6
+Recall: 0.5714
+F1: 0.5854
+Accuracy: 0.575
+TP=12 FP=8 FN=9 TN=11
+
+Sentence Embeddings | all
+N: 40
+Precision: 0.8125
+Recall: 0.619
+F1: 0.7027
+Accuracy: 0.725
+TP=13 FP=3 FN=8 TN=16
+
+Rule-based | uk
+N: 17
+Precision: 1.0
+Recall: 0.4615
+F1: 0.6316
+Accuracy: 0.5882
+TP=6 FP=0 FN=7 TN=4
+
+Sentence Embeddings | uk
+N: 17
+Precision: 1.0
+Recall: 0.6923
+F1: 0.8182
+Accuracy: 0.7647
+TP=9 FP=0 FN=4 TN=4
+
+Rule-based | en
+N: 23
+Precision: 0.4286
+Recall: 0.75
+F1: 0.5455
+Accuracy: 0.5652
+TP=6 FP=8 FN=2 TN=7
+
+Sentence Embeddings | en
+N: 23
+Precision: 0.5714
+Recall: 0.5
+F1: 0.5333
+Accuracy: 0.6957
+TP=4 FP=3 FN=4 TN=12
+
+SHA256 фрагментів:
+c1856c98f68834a6be5463d30a1f2274c75c07cc548ad6033e80987b82eda310
+
+SHA256 міток:
+bad79ba94c68368780b875882d1b2a059e810133197e01332161ce6c8f6ada81
+
+Правила й параметри не перенавчалися.
+Тестові мітки використані тільки для оцінювання.
+Розмітка — авторська перевірка за джерелами.
+Незалежної експертної перевірки немає.
