@@ -18,24 +18,38 @@ from sklearn.metrics import (
     confusion_matrix,
 )
 
+import sys
+
+
+BASE = Path(__file__).resolve().parent.parent
+
+# Підключення програмного коду методів
+sys.path.insert(0, str(BASE / "src"))
+
 from rule_based_tune import (
     PATTERNS,
     calculate_fragment_score,
 )
 
 
-BASE = Path(__file__).resolve().parent
+# Підготовлені дані
+FRAGMENTS = BASE / "data" / "fragmenty_60_token_safe.csv"
+LABELS = BASE / "data" / "rozmitka_60_dlia_eksperymentu.csv"
 
-FRAGMENTS = BASE / "fragmenty_60_token_safe.csv"
-LABELS = BASE / "rozmitka_60_dlia_eksperymentu.csv"
+# Зафіксовані налаштування методів
+RULE_CONFIG = BASE / "configs" / "rule_based_safe_frozen_config.json"
+AI_CONFIG = BASE / "configs" / "ai_semantic_frozen_config.json"
 
-RULE_CONFIG = BASE / "rule_based_safe_frozen_config.json"
-AI_CONFIG = BASE / "ai_semantic_frozen_config.json"
-AI_MODEL = BASE / "ai_semantic_model.joblib"
+# Навчений класифікатор
+AI_MODEL = BASE / "models" / "ai_semantic_model.joblib"
 
-PREDICTIONS_OUT = BASE / "final_test_40_predictions.csv"
-METRICS_OUT = BASE / "final_test_40_metrics.csv"
-REPORT_OUT = BASE / "final_test_40_report.txt"
+# Окрема папка для результатів повторного тестування
+OUTPUT_DIR = BASE / "reruns" / "final_test_40"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+PREDICTIONS_OUT = OUTPUT_DIR / "final_test_40_predictions.csv"
+METRICS_OUT = OUTPUT_DIR / "final_test_40_metrics.csv"
+REPORT_OUT = OUTPUT_DIR / "final_test_40_report.txt"
 
 BATCH_SIZE = 32
 
@@ -70,6 +84,7 @@ def calculate_metrics(
     predictions,
     seconds
 ):
+
     matrix = confusion_matrix(
         actual,
         predictions,
@@ -403,6 +418,7 @@ def main():
             batch_ids,
             vectors
         ):
+
             if idx not in vector_sums:
                 vector_sums[idx] = np.zeros(
                     len(vector),

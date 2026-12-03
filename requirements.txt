@@ -1,0 +1,12 @@
+
+# Python version: 3.13.0
+
+numpy==2.1.2
+scikit-learn==1.9.1
+scipy==1.14.1
+joblib==1.6.0
+sentence-transformers==6.2.0
+torch==2.14.1
+transformers==5.20.2
+tokenizers==0.23.3
+huggingface-hub==2.3.0

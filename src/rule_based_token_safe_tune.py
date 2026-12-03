@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 # Використовуємо ті самі правила, що й раніше.
-# Старий rule_based_tune.py не змінюємо.
+# Логіку rule_based_tune.py не змінюємо.
 from rule_based_tune import (
     PATTERNS,
     calculate_fragment_score,
@@ -14,17 +14,26 @@ from rule_based_tune import (
 )
 
 
-BASE = Path(__file__).resolve().parent
+# Головна папка репозиторію
+BASE = Path(__file__).resolve().parent.parent
 
-FRAGMENTS = BASE / "fragmenty_60_token_safe.csv"
-LABELS = BASE / "rozmitka_60_dlia_eksperymentu.csv"
+# Підготовлені дані
+FRAGMENTS = BASE / "data" / "fragmenty_60_token_safe.csv"
+LABELS = BASE / "data" / "rozmitka_60_dlia_eksperymentu.csv"
 
-OLD_CONFIG = BASE / "rule_based_frozen_config.json"
-TOKEN_REPORT = BASE / "audit_token_safe_60.txt"
+# Конфігурація попереднього налаштування Rule-based
+OLD_CONFIG = BASE / "configs" / "rule_based_frozen_config.json"
 
-RESULTS = BASE / "rule_based_safe_tune_results.csv"
-PREDICTIONS = BASE / "rule_based_safe_tune_predictions.csv"
-CONFIG = BASE / "rule_based_safe_frozen_config.json"
+# Файл аудиту підготовлених фрагментів
+TOKEN_REPORT = BASE / "data" / "audit_token_safe_60.txt"
+
+# Окрема папка для результатів повторного налаштування
+OUTPUT_DIR = BASE / "reruns" / "rule_based_token_safe_tune"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+RESULTS = OUTPUT_DIR / "rule_based_safe_tune_results.csv"
+PREDICTIONS = OUTPUT_DIR / "rule_based_safe_tune_predictions.csv"
+CONFIG = OUTPUT_DIR / "rule_based_safe_frozen_config.json"
 
 
 def file_hash(path):

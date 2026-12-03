@@ -6,14 +6,20 @@ import re
 from collections import Counter
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parent
 
-FRAGMENTS = BASE / "fragmenty_60_dlia_modeliv.csv"
-LABELS = BASE / "rozmitka_60_dlia_eksperymentu.csv"
+# Головна папка репозиторію
+BASE = Path(__file__).resolve().parent.parent
 
-RESULTS = BASE / "rule_based_tune_results.csv"
-PREDICTIONS = BASE / "rule_based_tune_predictions.csv"
-CONFIG = BASE / "rule_based_frozen_config.json"
+# Початкові фрагменти та розмітка
+FRAGMENTS = BASE / "data" / "fragmenty_60_dlia_modeliv.csv"
+LABELS = BASE / "data" / "rozmitka_60_dlia_eksperymentu.csv"
+
+# Окрема папка для результатів повторного налаштування
+OUTPUT_DIR = BASE / "reruns" / "rule_based_tune"
+
+RESULTS = OUTPUT_DIR / "rule_based_tune_results.csv"
+PREDICTIONS = OUTPUT_DIR / "rule_based_tune_predictions.csv"
+CONFIG = OUTPUT_DIR / "rule_based_frozen_config.json"
 
 RULE_VERSION = "1.0"
 
@@ -96,6 +102,7 @@ PATTERNS = {
         r"симуляці\w*\s+фішинг\w*"
     ),
 }
+
 
 COMPILED = {
     name: re.compile(pattern, re.IGNORECASE)
@@ -217,6 +224,9 @@ def main():
             raise SystemExit(
                 f"Не знайдено файл: {path.name}"
             )
+
+    # Створюємо папку лише під час запуску програми.
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     for path in (RESULTS, PREDICTIONS, CONFIG):
         if path.exists():

@@ -13,17 +13,20 @@ from sentence_transformers import SentenceTransformer
 # 1. НАЛАШТУВАННЯ ЕКСПЕРИМЕНТУ
 # ============================================
 
-BASE = Path(__file__).resolve().parent
+# Головна папка репозиторію
+BASE = Path(__file__).resolve().parent.parent
 
-FRAGMENTS = BASE / "fragmenty_60_token_safe.csv"
-LABELS = BASE / "rozmitka_60_dlia_eksperymentu.csv"
-AI_CONFIG = BASE / "ai_semantic_frozen_config.json"
-AI_MODEL = BASE / "ai_semantic_model.joblib"
+FRAGMENTS = BASE / "data" / "fragmenty_60_token_safe.csv"
+LABELS = BASE / "data" / "rozmitka_60_dlia_eksperymentu.csv"
+AI_CONFIG = BASE / "configs" / "ai_semantic_frozen_config.json"
+AI_MODEL = BASE / "models" / "ai_semantic_model.joblib"
 
 # Нові файли результатів
-RESULTS_OUT = BASE / "time_scaling_results.csv"
-SUMMARY_OUT = BASE / "time_scaling_summary.csv"
-REPORT_OUT = BASE / "time_scaling_report.txt"
+OUTPUT_DIR = BASE / "reruns" / "time_scaling_experiment"
+
+RESULTS_OUT = OUTPUT_DIR / "time_scaling_results.csv"
+SUMMARY_OUT = OUTPUT_DIR / "time_scaling_summary.csv"
+REPORT_OUT = OUTPUT_DIR / "time_scaling_report.txt"
 
 SIZES = [500, 1000, 3000, 6447]
 REPEATS = 5
@@ -87,6 +90,8 @@ def main():
             raise SystemExit(
                 f"Не знайдено файл: {path.name}"
             )
+
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     # Не перезаписуємо попередні результати
     for path in [

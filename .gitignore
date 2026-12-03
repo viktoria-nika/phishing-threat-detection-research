@@ -230,6 +230,10 @@ __marimo__/
 
 # Локальні моделі та кеш
 *.joblib
-models/
+models/*
+!models/ai_semantic_model.joblib
 .cache/
 huggingface/
+
+# Результати повторних експериментів
+/reruns/

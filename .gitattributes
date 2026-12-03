@@ -1,0 +1,6 @@
+
+# Preserve original research data and SHA-256 hashes
+data/fragmenty_60_dlia_modeliv.csv -text
+data/fragmenty_60_token_safe.csv -text
+data/rozmitka_60_dlia_eksperymentu.csv -text
+models/ai_semantic_model.joblib -text

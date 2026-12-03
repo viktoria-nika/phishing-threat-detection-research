@@ -18,6 +18,14 @@ from sklearn.metrics import (
     confusion_matrix,
 )
 
+import sys
+
+# Головна папка репозиторію
+BASE = Path(__file__).resolve().parent.parent
+
+# Підключення програмного коду методів
+sys.path.insert(0, str(BASE / "src"))
+
 from rule_based_tune import (
     PATTERNS,
     calculate_fragment_score,
@@ -28,22 +36,21 @@ from rule_based_tune import (
 # 1. ШЛЯХИ ДО ПОЧАТКОВИХ ФАЙЛІВ
 # ==========================================
 
-BASE = Path(__file__).resolve().parent
+FRAGMENTS = BASE / "data" / "fragmenty_60_token_safe.csv"
+LABELS = BASE / "data" / "rozmitka_60_dlia_eksperymentu.csv"
 
-FRAGMENTS = BASE / "fragmenty_60_token_safe.csv"
-LABELS = BASE / "rozmitka_60_dlia_eksperymentu.csv"
-
-RULE_CONFIG = BASE / "rule_based_safe_frozen_config.json"
-AI_CONFIG = BASE / "ai_semantic_frozen_config.json"
-AI_MODEL = BASE / "ai_semantic_model.joblib"
+RULE_CONFIG = BASE / "configs" / "rule_based_safe_frozen_config.json"
+AI_CONFIG = BASE / "configs" / "ai_semantic_frozen_config.json"
+AI_MODEL = BASE / "models" / "ai_semantic_model.joblib"
 
 # Нові файли результатів.
-# Початковий фінальний тест не перезаписуємо.
+# Початкові результати дослідження не перезаписуємо.
+OUTPUT_DIR = BASE / "reruns" / "time_analysis_40"
 
-PREDICTIONS_OUT = BASE / "time_analysis_40_predictions.csv"
-METRICS_OUT = BASE / "time_analysis_40_metrics.csv"
-TIMING_OUT = BASE / "time_analysis_40_stages.csv"
-REPORT_OUT = BASE / "time_analysis_40_report.txt"
+PREDICTIONS_OUT = OUTPUT_DIR / "time_analysis_40_predictions.csv"
+METRICS_OUT = OUTPUT_DIR / "time_analysis_40_metrics.csv"
+TIMING_OUT = OUTPUT_DIR / "time_analysis_40_stages.csv"
+REPORT_OUT = OUTPUT_DIR / "time_analysis_40_report.txt"
 
 BATCH_SIZE = 32
 
@@ -156,6 +163,9 @@ def main():
             raise SystemExit(
                 f"Не знайдено файл: {path.name}"
             )
+
+    # Створюємо папку лише під час запуску програми.
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     # Захист попередніх результатів.
     for path in [

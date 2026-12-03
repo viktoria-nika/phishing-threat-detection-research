@@ -14,23 +14,34 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import LeaveOneOut
 
 
-BASE = Path(__file__).resolve().parent
+# Головна папка репозиторію
+BASE = Path(__file__).resolve().parent.parent
 
-FRAGMENTS = BASE / "fragmenty_60_token_safe.csv"
-LABELS = BASE / "rozmitka_60_dlia_eksperymentu.csv"
+# Підготовлені дані
+FRAGMENTS = BASE / "data" / "fragmenty_60_token_safe.csv"
+LABELS = BASE / "data" / "rozmitka_60_dlia_eksperymentu.csv"
 
-RULE_CONFIG = BASE / "rule_based_safe_frozen_config.json"
-TOKEN_AUDIT = BASE / "audit_token_safe_60.txt"
+# Зафіксована конфігурація Rule-based
+RULE_CONFIG = BASE / "configs" / "rule_based_safe_frozen_config.json"
 
-METRICS_OUT = BASE / "ai_semantic_loo_metrics.csv"
-PREDICTIONS_OUT = BASE / "ai_semantic_loo_predictions.csv"
-MODEL_OUT = BASE / "ai_semantic_model.joblib"
-CONFIG_OUT = BASE / "ai_semantic_frozen_config.json"
+# Файл аудиту підготовлених фрагментів
+TOKEN_AUDIT = BASE / "data" / "audit_token_safe_60.txt"
+
+# Окрема папка для результатів повторного навчання
+OUTPUT_DIR = BASE / "reruns" / "ai_semantic_tune"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+METRICS_OUT = OUTPUT_DIR / "ai_semantic_loo_metrics.csv"
+PREDICTIONS_OUT = OUTPUT_DIR / "ai_semantic_loo_predictions.csv"
+MODEL_OUT = OUTPUT_DIR / "ai_semantic_model.joblib"
+CONFIG_OUT = OUTPUT_DIR / "ai_semantic_frozen_config.json"
+
 
 MODEL_NAME = (
     "sentence-transformers/"
     "paraphrase-multilingual-MiniLM-L12-v2"
 )
+
 
 BATCH_SIZE = 32
 C_VALUES = [0.1, 1.0, 10.0, 100.0]
